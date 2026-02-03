@@ -7,7 +7,6 @@
 <meta name="description" content="Adajon — продажа и доставка строительных лесов в Ташкенте. PRO качество. ☎ +998 90 996 1175" />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* ----------------- RESET & VARS ----------------- */
 :root{
   --bg:#05070c;
   --card:#0b1020;
@@ -33,18 +32,30 @@ body{
   overflow-x:hidden;
 }
 
-/* ----------------- LAYOUT ----------------- */
+/* layout */
 .container{max-width:1200px;margin:0 auto;padding:0 20px}
 .header{position:sticky;top:0;background:linear-gradient(180deg,rgba(5,7,12,.86),rgba(5,7,12,.95));backdrop-filter:blur(8px);border-bottom:1px solid var(--border);z-index:1200}
 .header .inner{height:72px;display:flex;align-items:center;justify-content:space-between}
 .logo{font-weight:900;font-size:20px}
 .logo span{color:var(--neon)}
-.phone-btn{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:12px;background:var(--accent);font-weight:800;color:#021026;cursor:pointer;transition:transform var(--speed), box-shadow var(--speed)}
+.phone-btn{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:12px;background:var(--accent);font-weight:800;color:#021026;cursor:pointer;transition:transform var(--speed), box-shadow var(--speed);text-decoration:none}
 .phone-btn:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 18px 50px rgba(37,99,235,.12)}
 
-/* ----------------- HERO (with parallax bg) ----------------- */
+/* hero */
 .hero{min-height:92vh;display:flex;align-items:center;padding:56px 0;position:relative;overflow:visible}
-.hero-bg{position:absolute;inset:0;background-image:url("https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1800&q=70");background-size:cover;background-position:center;filter:brightness(.45);transform-origin:center;transition:transform .6s ease;z-index:-2}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(180deg, rgba(5,7,12,.65), rgba(5,7,12,.9)),
+    url("img/lesa-real.jpg"),
+    url("https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=2000&q=80");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform-origin:center;
+  transition:transform .6s ease;
+  z-index:-2;
+}
 .hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,12,.88),rgba(5,7,12,.92));z-index:-1}
 .hero-grid{display:grid;grid-template-columns:1fr 360px;gap:36px;align-items:start}
 @media(max-width:980px){.hero-grid{grid-template-columns:1fr}}
@@ -55,7 +66,7 @@ body{
 .title span{color:var(--neon);text-shadow:0 0 20px rgba(56,189,248,.45)}
 .lead{color:#d1d5db;font-size:18px;margin-bottom:18px}
 
-/* params box - each row animates on hover */
+/* params */
 .params{margin-top:12px;background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));border-radius:12px;padding:12px;border:1px solid var(--border);transition:box-shadow var(--speed), transform var(--speed)}
 .params:hover{box-shadow:0 24px 80px rgba(56,189,248,.04);transform:translateY(-6px)}
 .param{display:flex;justify-content:space-between;padding:10px;border-radius:8px;transition:background var(--speed), transform var(--speed)}
@@ -64,7 +75,7 @@ body{
 .param .k{color:var(--muted)}
 .param .v{font-weight:800}
 
-/* hero CTA card */
+/* cta */
 .cta-card{background:var(--card);padding:18px;border-radius:12px;border:1px solid var(--border);box-shadow:0 6px 28px rgba(2,6,15,.6);transition:transform var(--speed), box-shadow var(--speed)}
 .cta-card:hover{transform:translateY(-8px);box-shadow:0 30px 100px rgba(8,20,50,.6)}
 .cta-title{color:var(--neon);font-weight:800}
@@ -73,7 +84,7 @@ body{
 .icon-pill{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.02);font-weight:700;color:var(--neon);transform-origin:center;transition:transform .25s}
 .icon-pill:hover{transform:translateY(-6px) scale(1.04);box-shadow:0 10px 30px rgba(56,189,248,.06)}
 
-/* ----------------- WHY CARDS (many micro-animations) ----------------- */
+/* why cards */
 .why{padding:46px 0}
 .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
 .card{background:var(--card);padding:16px;border-radius:12px;border:1px solid var(--border);transition:transform var(--speed), box-shadow var(--speed), filter var(--speed)}
@@ -83,7 +94,7 @@ body{
 .card .learn{display:inline-block;margin-top:10px;color:var(--neon);font-weight:700;opacity:.9;transform:translateY(0);transition:transform .25s}
 .card:hover .learn{transform:translateY(-6px)}
 
-/* ----------------- STEPS (stagger + hover bounce) ----------------- */
+/* steps */
 .steps{padding:34px 0}
 .steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 @media(max-width:980px){.steps-grid{grid-template-columns:repeat(2,1fr)}}
@@ -94,7 +105,7 @@ body{
 .step h4{margin-bottom:8px}
 .step p{color:#cbd6e3}
 
-/* ----------------- PRICE (shimmer + hover) ----------------- */
+/* price */
 .price-section{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;margin-top:8px}
 .price-card{background:linear-gradient(180deg,#07111b,#050814);padding:18px;border-radius:12px;border:1px solid var(--border);transition:transform var(--speed), box-shadow var(--speed)}
 .price-card:hover{transform:translateY(-8px);box-shadow:0 30px 90px rgba(34,197,94,.04)}
@@ -106,7 +117,7 @@ body{
 }
 @keyframes shimmer{0%{left:-50%}50%{left:120%}100%{left:120%}}
 
-/* ----------------- MODAL (phone pulse + hover micro) ----------------- */
+/* modal */
 #modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.7));z-index:9999}
 #modal.active{display:flex}
 .modal-wrap{width:100%;max-width:760px;background:linear-gradient(180deg,#07111b,#050813);border-radius:16px;padding:22px;border:1px solid var(--border);box-shadow:0 40px 120px rgba(2,6,23,.8)}
@@ -116,54 +127,73 @@ body{
 .modal-grid{display:grid;grid-template-columns:1fr 300px;gap:16px}
 @media(max-width:860px){.modal-grid{grid-template-columns:1fr}}
 .modal-right{background:#06111a;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.02)}
-.phone-big{display:block;background:var(--accent);padding:12px 10px;border-radius:12px;color:#021026;font-weight:900;text-align:center;margin-bottom:8px;transition:box-shadow .6s, transform .4s}
-.phone-big:hover{transform:translateY(-6px);box-shadow:0 30px 90px rgba(56,189,248,.14)}
-/* subtle phone pulse */
+.phone-big{display:block;background:var(--accent);padding:12px 10px;border-radius:12px;color:#021026;font-weight:900;text-align:center;margin-bottom:8px;transition:box-shadow .6s, transform .4s;text-decoration:none}
 .phone-big::after{content:"";display:block;margin:8px auto 0;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.06);animation:phonePulse 2.6s infinite}
 @keyframes phonePulse{0%{transform:scale(.9);opacity:.85}50%{transform:scale(1.15);opacity:.35}100%{transform:scale(.9);opacity:.85}}
 
-/* ----------------- BUTTONS & RIPPLE ----------------- */
-.btn{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;font-weight:800;color:#021026;background:var(--accent);position:relative;overflow:hidden;cursor:pointer;transition:transform .22s, box-shadow .22s}
+/* buttons & ripple */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;font-weight:800;color:#021026;background:var(--accent);position:relative;overflow:hidden;cursor:pointer;transition:transform .22s, box-shadow .22s;text-decoration:none}
 .btn:hover{transform:translateY(-4px);box-shadow:0 18px 48px rgba(37,99,235,.12)}
 .btn-ghost{background:transparent;border:1px solid var(--border);color:#e5e7eb;padding:10px 14px;border-radius:12px}
 .ripple{position:absolute;border-radius:50%;transform:scale(0);opacity:.6;pointer-events:none;background:rgba(255,255,255,.12)}
 
-/* ----------------- SMALL UTILITIES ----------------- */
+/* reveal base (added) */
+.reveal{opacity:0;transform:translateY(10px);transition:opacity .56s cubic-bezier(.2,.9,.2,1), transform .56s cubic-bezier(.2,.9,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+
+/* focus styles */
+:focus{outline:none}
+:focus-visible{outline:3px solid rgba(96,165,250,.22);outline-offset:3px;border-radius:10px}
+
+/* small utils */
 .small{font-size:13px;color:var(--muted)}
 .center{text-align:center}
 .divider{height:1px;background:rgba(255,255,255,.02);margin:14px 0;border-radius:2px}
 
-/* ----------------- REVEAL HELPERS (css only fallback) ----------------- */
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease, transform .6s cubic-bezier(.2,.9,.2,1)}
-.reveal.visible{opacity:1;transform:none}
+/* reduced motion */
+@media (prefers-reduced-motion: reduce){
+  :root { --speed: 0s; }
+  .reveal, .step, .cta-card, .card, .price-card { transition: none !important; animation: none !important; }
+  .hero-bg{
+  position:absolute;
+  inset:0;
+  background: linear-gradient(180deg, rgba(5,7,12,.65), rgba(5,7,12,.9)),
+              url("img/lesa-real.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform-origin:center;
+  transition:transform .6s ease;
+  z-index:-2;
+}
 
-/* large verbose section duplication to increase explicitness (keeps file "thick") */
-.card-1{transition:transform var(--speed),box-shadow var(--speed)}
-.card-2{transition:transform var(--speed),box-shadow var(--speed)}
-.card-3{transition:transform var(--speed),box-shadow var(--speed)}
-.card-4{transition:transform var(--speed),box-shadow var(--speed)}
-.card-5{transition:transform var(--speed),box-shadow var(--speed)}
+}
 </style>
 </head>
 <body>
+
+<!-- NOSCRIPT fallback -->
+<noscript>
+  <div style="background:#08101a;color:#e6f6ff;padding:10px;text-align:center">JS отключён — звоните: <strong>+998 90 996 1175</strong></div>
+</noscript>
 
 <!-- HEADER -->
 <header class="header">
   <div class="container inner">
     <div class="logo">ADAJON <span>PRO</span></div>
-    <a class="phone-btn" href="tel:+998909961175">📞 +998 90 996 1175</a>
+    <a class="phone-btn" href="tel:+998909961175" role="button" aria-label="Позвонить +998 90 996 1175">📞 +998 90 996 1175</a>
   </div>
 </header>
 
 <!-- HERO -->
-<section class="hero">
-  <div class="hero-bg" id="heroBg"></div>
-  <div class="hero-overlay"></div>
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
 
   <div class="container hero-grid">
     <div class="hero-left">
       <div class="reveal" data-delay="0">
-        <h1 class="title">Строительные леса <span>в Ташкенте</span></h1>
+        <h1 id="heroTitle" class="title">Строительные леса <span>в Ташкенте</span></h1>
         <p class="lead">Заводское качество, проверенные узлы и быстрая комплектация со склада. Подходит для ремонта, фасадных работ и стройки.</p>
       </div>
 
@@ -171,7 +201,7 @@ body{
         <div class="param"><div class="k">Длина</div><div class="v">2.20 м</div></div>
         <div class="param"><div class="k">Ширина</div><div class="v">1.10 м</div></div>
         <div class="param"><div class="k">Высота</div><div class="v">2.00 м</div></div>
-        <div class="param"><div class="k">Толщина трубы</div><div class="v">1.7 / 2.0 мм</div></div>
+        <div class="param"><div class="k">Толщина стенки трубы</div><div class="v">1.7 / 2.0 мм</div></div>
         <div class="param"><div class="k">Стойки</div><div class="v">32 мм</div></div>
         <div class="param"><div class="k">Межстойки</div><div class="v">25 см</div></div>
         <div class="param"><div class="k">Крестики</div><div class="v">20 см</div></div>
@@ -183,25 +213,25 @@ body{
       <div class="reveal" data-delay="2" style="margin-top:12px">
         <p class="small">Для оптовых клиентов — индивидуальные условия, скидки и приоритетная логистика.</p>
         <div style="margin-top:12px">
-          <a class="btn order" href="#">Уточнить цену</a>
+          <a class="btn order" href="#" role="button" aria-haspopup="dialog">Уточнить цену</a>
           <a class="btn-ghost" href="#specs" style="margin-left:10px">Подробности</a>
         </div>
       </div>
     </div>
 
-    <aside class="cta-card reveal" data-delay="3">
-      <div class="cta-title">Готовый комплект — PRO</div>
+    <aside class="cta-card reveal" data-delay="3" aria-labelledby="ctaTitle">
+      <div id="ctaTitle" class="cta-title">Готовый комплект — PRO</div>
       <div class="cta-price">от <span style="font-size:22px;font-weight:900;color:var(--green)">470 000 сум</span></div>
       <div class="cta-sub small">Перечисление — 510 000 сум</div>
 
       <div class="cta-icons" style="margin-top:12px">
-        <div class="icon-pill">Колёсики</div>
-        <div class="icon-pill">Паддон</div>
-        <div class="icon-pill">Доставка</div>
+        <div class="icon-pill" tabindex="0">Колёсики</div>
+        <div class="icon-pill" tabindex="0">Паддон</div>
+        <div class="icon-pill" tabindex="0">Доставка</div>
       </div>
 
-      <div class="cta-actions" style="margin-top:12px">
-        <a class="btn order" href="#">📞 Уточнить</a>
+      <div class="cta-actions" style="margin-top:12px;display:flex;gap:8px;align-items:center">
+        <a class="btn order" href="#" role="button" aria-haspopup="dialog">📞 Уточнить</a>
         <a class="btn-ghost" href="tel:+998909961175" style="margin-left:auto">Позвонить</a>
       </div>
     </aside>
@@ -285,7 +315,7 @@ body{
           <div class="price-big">470 000 сум</div>
           <div class="price-note small">Стандарт — наличные. Перечисление — 510 000 сум (пакет документов).</div>
           <div style="margin-top:12px">
-            <a class="btn order" href="#">Уточнить по телефону</a>
+            <a class="btn order" href="#" role="button" aria-haspopup="dialog">Уточнить по телефону</a>
             <a class="btn-ghost" href="tel:+998909961175" style="margin-left:10px">Позвонить</a>
           </div>
         </div>
@@ -306,7 +336,7 @@ body{
   </div>
 </section>
 
-<!-- SPECS (anchor) -->
+<!-- SPECS -->
 <section id="specs" class="section">
   <div class="container">
     <div class="reveal" data-delay="0"><h2>Технические характеристики</h2></div>
@@ -333,7 +363,7 @@ body{
       <h2>Готовы заказать?</h2>
       <p class="small">Звоните — быстрый расчёт и доставка под ключ.</p>
       <div style="margin-top:12px">
-        <a class="btn order" href="#">📞 Уточнить по телефону</a>
+        <a class="btn order" href="#" role="button" aria-haspopup="dialog">📞 Уточнить по телефону</a>
       </div>
     </div>
   </div>
@@ -348,15 +378,15 @@ body{
 </footer>
 
 <!-- MODAL -->
-<div id="modal" aria-hidden="true">
-  <div class="modal-wrap" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div id="modal" aria-hidden="true" aria-modal="true" role="dialog" aria-labelledby="modalTitle">
+  <div class="modal-wrap" role="document" aria-describedby="modalDesc">
     <div class="modal-top">
       <h3 id="modalTitle" style="color:var(--neon)">Подробно о комплекте — Adajon PRO</h3>
       <button class="modal-close" aria-label="Закрыть">✕</button>
     </div>
 
     <div class="modal-grid">
-      <div class="modal-left">
+      <div class="modal-left" id="modalDesc">
         <p style="color:#d1d9e6"><strong>Описание:</strong> Надёжный комплект лесов для любых строительных задач. Стандартный модуль — простой монтаж, совместимость с опциями.</p>
         <div style="margin-top:6px">
           <p><strong>Параметры:</strong></p>
@@ -385,7 +415,7 @@ body{
   </div>
 </div>
 
-<!-- ----------------- SCRIPTS: parallax, reveal, modal, ripple, tilt ----------------- -->
+<!-- SCRIPTS -->
 <script>
 /* ---------- Reveal with data-delay (stagger) ---------- */
 (function(){
@@ -405,48 +435,127 @@ body{
   reveals.forEach(r => io.observe(r));
 })();
 
-/* ---------- Background parallax (subtle) ---------- */
+/* ---------- Background parallax (subtle) + touch support ---------- */
 (function(){
   const heroBg = document.getElementById('heroBg');
   if(!heroBg) return;
-  let lastX = 0, lastY = 0;
-  document.addEventListener('mousemove', (e)=>{
-    const mx = (e.clientX / window.innerWidth) - 0.5;
-    const my = (e.clientY / window.innerHeight) - 0.5;
+  // don't run heavy motion if user prefers reduced motion
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced) return;
+
+  function setTransform(mx, my){
     const tx = mx * 10; // px
     const ty = my * 6;
     heroBg.style.transform = `translate(${tx}px, ${ty}px) scale(1.03)`;
-  });
-  // slow reset on leave
-  document.addEventListener('mouseleave', ()=> heroBg.style.transform = 'scale(1.02)');
+  }
+
+  function onMouse(e){
+    const mx = (e.clientX / window.innerWidth) - 0.5;
+    const my = (e.clientY / window.innerHeight) - 0.5;
+    setTransform(mx, my);
+  }
+
+  function onTouch(e){
+    const t = e.touches && e.touches[0];
+    if(!t) return;
+    const mx = (t.clientX / window.innerWidth) - 0.5;
+    const my = (t.clientY / window.innerHeight) - 0.5;
+    setTransform(mx, my);
+  }
+
+  document.addEventListener('mousemove', onMouse, {passive:true});
+  document.addEventListener('touchmove', onTouch, {passive:true});
+
+  // reset on leave / touchend
+  function reset(){
+    heroBg.style.transform = 'scale(1.02)';
+  }
+  document.addEventListener('mouseleave', reset);
+  document.addEventListener('touchend', reset);
 })();
 
-/* ---------- Modal open/close logic ---------- */
+/* ---------- Modal open/close + focus trap ---------- */
 (function(){
   const modal = document.getElementById('modal');
   const openBtns = document.querySelectorAll('.order');
   const closeBtn = document.querySelector('.modal-close');
+  let lastFocused = null;
+  let keydownHandler = null;
 
-  function open(e){ if(e) e.preventDefault(); modal.classList.add('active'); modal.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
-  function close(e){ if(e) e && e.preventDefault && e.preventDefault(); modal.classList.remove('active'); modal.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+  function getFocusable(container){
+    return Array.from(container.querySelectorAll('a[href], button, input, textarea, select, [tabindex]:not([tabindex="-1"])'))
+      .filter(el => !el.hasAttribute('disabled') && el.getAttribute('aria-hidden') !== 'true');
+  }
 
-  openBtns.forEach(b => b.addEventListener('click', open));
-  closeBtn.addEventListener('click', close);
-  modal.addEventListener('click', (ev)=> { if(ev.target === modal) close(); });
-  document.addEventListener('keydown', (ev)=> { if(ev.key === 'Escape') close(); });
+  function trapFocus(e){
+    if(e.key !== 'Tab') return;
+    const focusables = getFocusable(modal);
+    if(focusables.length === 0) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if(e.shiftKey){
+      if(document.activeElement === first){
+        e.preventDefault();
+        last.focus();
+      }
+    } else {
+      if(document.activeElement === last){
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  }
 
-  // focus shift for accessibility
-  openBtns.forEach(b => b.addEventListener('click', ()=> {
-    setTimeout(()=> {
-      const phone = modal.querySelector('.phone-big');
-      if(phone) phone.focus();
-    }, 120);
-  }));
+  function open(e){ 
+    if(e && e.preventDefault) e.preventDefault();
+    lastFocused = document.activeElement;
+    modal.classList.add('active'); 
+    modal.setAttribute('aria-hidden','false'); 
+    document.body.style.overflow='hidden';
+    // focus first meaningful control
+    const focusables = getFocusable(modal);
+    (focusables[0] || modal).focus();
+    // attach keydown trap
+    keydownHandler = function(ev){
+      if(ev.key === 'Escape'){ close(); return; }
+      trapFocus(ev);
+    };
+    document.addEventListener('keydown', keydownHandler);
+  }
+
+  function close(e){ 
+    if(e && e.preventDefault) e.preventDefault();
+    modal.classList.remove('active'); 
+    modal.setAttribute('aria-hidden','true'); 
+    document.body.style.overflow='';
+    if(lastFocused && lastFocused.focus) lastFocused.focus();
+    if(keydownHandler) document.removeEventListener('keydown', keydownHandler);
+    keydownHandler = null;
+  }
+
+  if(openBtns && openBtns.length){
+    openBtns.forEach(b => {
+      b.addEventListener('click', open);
+      // prevent default for anchors with href="#"
+      if(b.getAttribute('href') && b.getAttribute('href').trim() === '#'){
+        b.addEventListener('click', e => e.preventDefault());
+      }
+    });
+  }
+
+  if(closeBtn){
+    closeBtn.addEventListener('click', close);
+  }
+  if(modal){
+    modal.addEventListener('click', (ev)=> { if(ev.target === modal) close(); });
+  }
 })();
 
-/* ---------- Button ripple (visual) ---------- */
+/* ---------- Button ripple (visual) - respects reduced-motion ---------- */
 (function(){
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function ripple(e){
+    if(reduced) return;
     const btn = e.currentTarget;
     const rect = btn.getBoundingClientRect();
     const size = Math.max(rect.width, rect.height) * 1.4;
@@ -464,8 +573,10 @@ body{
   });
 })();
 
-/* ---------- Slight tilt for cards and cta-card (mouse move) ---------- */
+/* ---------- Slight tilt for cards and cta-card (mouse move) - disabled if reduced motion ---------- */
 (function(){
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced) return;
   function attachTilt(selector, power = 6){
     document.querySelectorAll(selector).forEach(card=>{
       card.addEventListener('mousemove', e=>{
@@ -488,14 +599,6 @@ body{
   attachTilt('.card', 5);
   attachTilt('.cta-card', 4);
   attachTilt('.step', 3);
-})();
-
-/* ---------- Small accessibility: make phone links focusable ---------- */
-(function(){
-  document.querySelectorAll('a[href^="tel:"]').forEach(a=>{
-    a.setAttribute('role','button');
-    a.setAttribute('tabindex','0');
-  });
 })();
 </script>
 </body>
